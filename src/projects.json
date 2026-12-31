@@ -1,0 +1,412 @@
+[
+  {
+    "slug": "heritagehub",
+    "title": "HeritageHub",
+    "tint": "#38bdf8",
+    "summary": "HeritageHub is a heritage-tourism platform with site information and reviews, QR ticket booking, and visitor, parking and guide features, built with Next.js, TypeScript, Tailwind CSS, MongoDB and JWT.",
+    "lede": "Heritage sites struggle with crowding and uncontrolled entry.",
+    "features": [
+      "Heritage information and reviews",
+      "Ticket booking with QR tickets",
+      "Visitor, parking and guide features"
+    ],
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "MongoDB",
+      "JWT"
+    ],
+    "live": "https://heritagehub-ashen.vercel.app/",
+    "github": "https://github.com/digitalshubham18/Heritagehub",
+    "role": "Solo full-stack developer: product design, data model, APIs, crowd model and UI",
+    "story": [],
+    "outcome": "A working end-to-end prototype covering the full journey from search and booking to QR entry, live crowd status, parking and operator settlements, deployed on Vercel with a live demo.",
+    "type": "Heritage tourism and ticketing platform",
+    "metrics": [
+      [
+        "11",
+        "core data models"
+      ],
+      [
+        "4",
+        "role-based layouts (public, visitor, staff, admin)"
+      ],
+      [
+        "40",
+        "parallel bookings in the concurrency test"
+      ],
+      [
+        "2",
+        "languages (English and Hindi)"
+      ]
+    ],
+    "problem": [
+      "Popular heritage sites in India get crowded at the same hours every day, and entry is still largely managed with paper tickets at the gate. Visitors cannot tell in advance when a site will be quiet, and site staff have no shared view of how many people are inside.",
+      "HeritageHub set out to make a visit predictable on both sides: visitors book a timed slot and see an honest crowd forecast before they leave their hotel, and staff get one console for entry, exit, parking and counter sales."
+    ],
+    "approach": [
+      "Everything runs inside one Next.js 14 App Router application written in TypeScript. Pages, route handlers, authentication and business logic live together, so there is no separate backend to deploy.",
+      "The product is split into four visually distinct areas: the public tourism site, the visitor dashboard, the staff gate console and the administrator back office. Each API route checks the signed-in user's role itself and reloads the user from the database, so a role change or deactivation applies immediately.",
+      "Sample data such as ticket prices, crowd history and payments is clearly labelled as demonstration data in the interface, so the prototype never presents simulated numbers as real ones."
+    ],
+    "architecture": [
+      "Next.js 14 App Router with TypeScript; route handlers validated with Zod",
+      "MongoDB with Mongoose models for users, destinations, ticket categories, time slots, bookings, payments, entry records and crowd predictions",
+      "Signed JWT session cookies (HttpOnly, SameSite=Lax) and bcrypt password hashing",
+      "QR tickets signed on the server and checked at the gate, per person, so a group can enter in parts",
+      "Money stored as integer paise, with one pricing module shared by the client preview and the authoritative server"
+    ],
+    "challenges": [
+      [
+        "Never selling the last seat twice",
+        "Seats are claimed with one atomic conditional update on the time slot: the database only increments the booked count if it is still within capacity at that moment. A test fires 40 parallel bookings at a 10-seat slot and checks that exactly 10 succeed."
+      ],
+      [
+        "Duplicate clicks and duplicate payments",
+        "Bookings and payments carry idempotency keys, and a booking moves from pending to confirmed through a single conditional update, so a retried request returns the original result instead of charging twice."
+      ],
+      [
+        "A crowd forecast people can trust",
+        "The model combines each site's average visitors with month, weekday and holiday factors, then blends in real bookings for the slot. It recalibrates itself against recorded check-ins from the last 28 days and labels every number as predicted, recorded or simulated."
+      ]
+    ],
+    "learned": "Designing for concurrency and honesty from the start: correctness under parallel requests, idempotent payments, and clear labelling of predicted versus recorded data.",
+    "gallery": [
+      [
+        "heritagehub-2",
+        "Destination page for the Taj Mahal with booking and an interactive 3D model"
+      ],
+      [
+        "heritagehub-3",
+        "Live crowd status across sites, built from gate entries and exits"
+      ]
+    ]
+  },
+  {
+    "slug": "mediventra",
+    "title": "Mediventra",
+    "tint": "#a78bfa",
+    "summary": "Mediventra is a hospital management system with role-based dashboards for staff and patients, appointments, pharmacy, lab reports, billing and real-time alerts, built with React, Node.js, Express, MongoDB and Socket.IO.",
+    "lede": "Hospital workflows are spread across many teams and records.",
+    "features": [
+      "Role-based dashboards for staff and patients",
+      "Appointments, pharmacy, lab reports and billing",
+      "Real-time notifications and emergency alerts"
+    ],
+    "stack": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Socket.IO"
+    ],
+    "live": "https://mediventra-one.vercel.app/",
+    "github": "https://github.com/digitalshubham18/mediventra",
+    "role": "Full-stack developer: Express API, MongoDB schema, React dashboards and real-time alerts",
+    "story": [],
+    "outcome": "A live demo of a hospital platform that covers the patient journey from appointment to discharge and billing, plus the hospital's own operations such as staff attendance, inventory and the blood bank.",
+    "type": "Hospital management system",
+    "metrics": [
+      [
+        "60+",
+        "REST route modules"
+      ],
+      [
+        "70",
+        "MongoDB data models"
+      ],
+      [
+        "5+",
+        "role-based dashboards"
+      ],
+      [
+        "Real-time",
+        "alerts over Socket.IO"
+      ]
+    ],
+    "problem": [
+      "A hospital runs on many teams at once: reception, doctors, nurses, the pharmacy, the lab, billing and the blood bank. When each one keeps its own registers, patients repeat their details at every desk and urgent information travels slowly.",
+      "Mediventra brings these workflows into one system, with each person seeing a dashboard built around their own job."
+    ],
+    "approach": [
+      "The project is split into a Node.js and Express API backed by MongoDB through Mongoose, and a React frontend. Every module, from appointments to surgeries, gets its own route file and model, which keeps a very wide product manageable.",
+      "Socket.IO pushes notifications and emergency alerts to the right staff the moment they happen, instead of waiting for a page refresh.",
+      "Security is handled by JWT authentication, OTP verification, role-based authorization and dedicated security middleware."
+    ],
+    "architecture": [
+      "React frontend with role-based dashboards for administrators, doctors, nurses, patients and hospital staff",
+      "Express REST API with separate route modules for appointments, admissions, prescriptions, radiology, pharmacy, billing, insurance, blood bank, ambulance trips, surgeries and inventory",
+      "MongoDB with Mongoose models for patients, staff, records, invoices, stock and audit logs",
+      "Socket.IO channel for notifications, nurse calls and emergency alerts",
+      "Jest unit tests for salary calculation (including late-attendance fines) and appointment time-slot rules"
+    ],
+    "challenges": [
+      [
+        "Keeping a huge scope organised",
+        "With more than 60 route modules and 70 models, a consistent pattern of one model and one route file per domain kept the codebase navigable and made new modules quick to add."
+      ],
+      [
+        "The right alert for the right person",
+        "Real-time events are sent over Socket.IO to the roles that need them, so an emergency alert reaches clinical staff without flooding everyone else."
+      ],
+      [
+        "Business rules that must not drift",
+        "Rules such as booking at least one hour ahead and salary deductions for late attendance are covered by unit tests that run without a database."
+      ]
+    ],
+    "learned": "How to structure a large, multi-role product so that it stays maintainable, and how to combine REST with real-time events.",
+    "gallery": [
+      [
+        "mediventra-2",
+        "Services overview from the public site"
+      ],
+      [
+        "mediventra-3",
+        "Specialist doctors and hospital facilities"
+      ]
+    ]
+  },
+  {
+    "slug": "tourease-ai",
+    "title": "TourEase AI",
+    "tint": "#60a5fa",
+    "summary": "TourEase AI is an AI-powered travel platform that turns a destination, dates and budget into a day-by-day itinerary, with destination guides, saved trips, hotel listings and an admin panel, built with TanStack Start, React 19, PostgreSQL and Google Gemini.",
+    "lede": "Plan a whole trip from a destination, dates and a budget, with AI.",
+    "features": [
+      "AI trip planner with a day-by-day itinerary and budget",
+      "Destination guides with best time to visit, climate and daily budget",
+      "Saved trips, hotel listings for owners and an admin panel"
+    ],
+    "stack": [
+      "TanStack Start",
+      "React 19",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Google Gemini"
+    ],
+    "live": "",
+    "github": "https://github.com/digitalshubham18/tourease-ai",
+    "role": "Solo full-stack developer: product, AI integration, database and UI",
+    "story": [],
+    "outcome": "A complete AI travel product: personalised itineraries, curated destination guides, saved trips and a hotel listing flow with admin approval.",
+    "type": "AI travel planning platform",
+    "metrics": [
+      [
+        "9",
+        "database tables"
+      ],
+      [
+        "3",
+        "account roles (traveller, hotel owner, admin)"
+      ],
+      [
+        "3",
+        "budget tiers in the planner"
+      ],
+      [
+        "0",
+        "API keys sent to the browser"
+      ]
+    ],
+    "problem": [
+      "Planning a trip means jumping between blogs, maps, booking sites and spreadsheets, and most itineraries online ignore your dates, budget and travel style.",
+      "TourEase AI asks for those details once and returns a realistic day-by-day plan with activities, food and transport, plus a full budget you can edit, save and export."
+    ],
+    "approach": [
+      "The app is built with TanStack Start and React 19, with server functions handling every data and AI call. Each server function checks the signed-in user's role before doing anything.",
+      "Itineraries are generated on the server with the Google Gemini API, so the key never reaches the browser. The request is validated with Zod (destination, dates, travellers, budget tier, travel style, interests and notes), and a failed generation is retried before the user sees an error.",
+      "Data lives in PostgreSQL through Drizzle ORM. Locally it runs on PGlite, an embedded Postgres, so the whole app starts with one command and no external database."
+    ],
+    "architecture": [
+      "TanStack Start (React 19) with file-based routes for the planner, destinations, trips, dashboard, stays, owner and admin areas",
+      "Server functions for AI, auth, accounts and the hotel portal, each enforcing the user's role",
+      "Google Gemini for itinerary generation, with the model configurable by environment variable",
+      "PostgreSQL with Drizzle ORM (PGlite locally, Neon in production): users, sessions, profiles, trips, favourites, recent views, hotels, bookings and messages",
+      "Email confirmation and password reset through Resend; Tailwind CSS 4 for the interface"
+    ],
+    "challenges": [
+      [
+        "Turning free-form AI output into a usable plan",
+        "The planner asks the model for a structured itinerary with fixed morning, afternoon and evening slots and costs per activity, validates the result, and retries when the response does not match."
+      ],
+      [
+        "Keeping AI usage safe and affordable",
+        "Generation runs only on the server, behind a per-user limit, so the API key stays secret and the planner cannot be abused."
+      ],
+      [
+        "A marketplace with three kinds of users",
+        "Travellers, hotel owners and admins share one app. Owners list hotels, admins approve each one, and every server function checks the role before reading or writing data."
+      ]
+    ],
+    "learned": "Integrating a large language model into a real product: structured output, validation and retries, rate limits and keeping secrets on the server.",
+    "gallery": [
+      [
+        "tourease-ai-2",
+        "The AI trip planner form"
+      ],
+      [
+        "tourease-ai-3",
+        "Destination guide for Kyoto with best time to visit and budget"
+      ]
+    ]
+  },
+  {
+    "slug": "smart-mess",
+    "title": "Smart Mess",
+    "tint": "#22d3ee",
+    "summary": "Smart Mess forecasts food waste for hostel messes, with a role-based dashboard covering 20 hostels, 20 messes, 2,000 students and 101 staff, built with React, Vite, Node.js, Express and SQLite.",
+    "lede": "Hostel messes waste food when demand is hard to predict.",
+    "features": [
+      "Food-waste forecasting",
+      "20 hostels, 20 messes, 2,000 students, 101 staff",
+      "Role-based dashboard"
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "SQLite"
+    ],
+    "live": "https://smart-mess-lpu.vercel.app/",
+    "github": "https://github.com/digitalshubham18/smart-mess-lpu",
+    "role": "Full-stack developer: React interface, Express and SQLite backend, forecasting logic",
+    "story": [],
+    "outcome": "A deployed platform covering 20 hostels, 20 messes, 2,000 students and 101 staff, with real student identity, QR check-in and data-driven demand forecasts.",
+    "type": "Mess demand forecasting and food-waste platform",
+    "metrics": [
+      [
+        "20",
+        "hostels, each with its own mess"
+      ],
+      [
+        "2,000",
+        "students in the system"
+      ],
+      [
+        "7",
+        "role-based experiences"
+      ],
+      [
+        "6",
+        "forecasting methods"
+      ]
+    ],
+    "problem": [
+      "Hostel messes cook for the number of students they expect, not the number who actually turn up. When demand is guessed, the result is either food thrown away or students left without a meal.",
+      "Smart Mess gives each mess a forecast based on real check-ins and students' own meal intentions, so the kitchen knows how many plates to cook before the day starts."
+    ],
+    "approach": [
+      "The interface is a React and TypeScript app built with Vite, with seven role-based experiences: Super Admin, Admin, Mess Manager, Kitchen Staff, Finance Manager, Hostel Warden and Student.",
+      "A real Express and SQLite backend handles student identity: registration, login with bcrypt and JWTs, the student roster, QR meal check-in, no-show warnings and fines.",
+      "Forecasting runs on the server from the mess's own history. It only counts days the mess actually scanned students, and blends in the will-eat and will-not-eat answers for the target day."
+    ],
+    "architecture": [
+      "React, TypeScript and Vite frontend with role-gated routes and Zustand state",
+      "Express and SQLite backend with bcrypt password hashing and JWT authentication",
+      "Signed QR codes for meal check-in, with meal timings and an official photo check at the counter",
+      "Forecasting service with same-weekday average, moving averages, exponential smoothing, linear trend and a 28-day average",
+      "Two-factor sign-in, password expiry for staff and web push notifications"
+    ],
+    "challenges": [
+      [
+        "Forecasts that admit what they don't know",
+        "Confidence is measured, not claimed: each method predicts past days using only earlier data, and the error is shown only once at least five days can be tested. With no data, the page says so instead of showing a number."
+      ],
+      [
+        "Honest about machine learning",
+        "The early design listed Random Forest, XGBoost and LSTM options. They were removed because no ML service backed them, and the interface no longer pretends there is one."
+      ],
+      [
+        "Every mess sees only its own data",
+        "Authorisation is scoped per mess, so staff can act only on their own hostel's students, check-ins and forecasts, while the Super Admin sees all of them."
+      ]
+    ],
+    "learned": "Building analytics people can rely on: measuring forecast error, being explicit about missing data and keeping demo data clearly separate from real data.",
+    "gallery": []
+  },
+  {
+    "slug": "cgpa-tracker",
+    "title": "CGPA Tracker",
+    "tint": "#a78bfa",
+    "summary": "CGPA Tracker is a clean, single-page academic tracker for semester-wise GPA, overall CGPA, a target CGPA planner and a report card, with auto-save, built with HTML, CSS and vanilla JavaScript.",
+    "lede": "Students lose track of their CGPA across semesters and grading rules.",
+    "features": [
+      "Semester-wise GPA and overall CGPA",
+      "Target CGPA planner",
+      "Report card, grade scale and auto-save"
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "live": "",
+    "github": "https://github.com/digitalshubham18/Cgpa-Calculator",
+    "role": "Solo developer: interface design, grading logic and planner maths",
+    "story": [],
+    "outcome": "A dependency-free tracker in a single HTML file that turns a student's subjects into semester GPAs, an overall CGPA, a goal plan and a report card, and keeps entries saved between visits.",
+    "type": "Academic GPA and CGPA tracker",
+    "metrics": [
+      [
+        "4",
+        "views: semesters, planner, report card, grade scale"
+      ],
+      [
+        "7",
+        "grade bands on a 10-point scale"
+      ],
+      [
+        "2",
+        "entry modes per subject: marks or grade"
+      ],
+      [
+        "0",
+        "external libraries"
+      ]
+    ],
+    "problem": [
+      "Students usually work out their CGPA by hand or in spreadsheets, re-entering credits and grade points every semester. It is easy to make mistakes, and hard to answer the question that matters most: what do I need from here to reach my goal?",
+      "CGPA Tracker keeps every semester in one place and does the maths automatically."
+    ],
+    "approach": [
+      "Each semester holds a list of subjects with credits. A subject can be entered either as marks out of 100, which are converted to a grade, or directly as a grade, and the grade point appears next to it straight away.",
+      "Semester GPA and overall CGPA are credit-weighted and recalculated on every change. The sidebar always shows the current CGPA, total credits and semester count.",
+      "The Target Planner takes a goal CGPA and the credits still remaining, and walks through the calculation step by step: total credits at the end, grade points needed, points still to earn and the GPA required from here on."
+    ],
+    "architecture": [
+      "Single HTML file with plain CSS and vanilla JavaScript, no framework or build step",
+      "One state object of semesters and subjects, with derived stats recalculated on each edit",
+      "Grade table (O, A+, A, B+, B, C, E) mapping marks ranges to 10-point grade points",
+      "Auto-save of all entries, plus a confirmed Clear all data action",
+      "Four tabs: Semesters, Target Planner, Report Card and Grade Scale"
+    ],
+    "challenges": [
+      [
+        "Two ways to enter a result",
+        "Some students know their marks, others only the grade. Each subject has a Marks or Grade switch, and marks are clamped to 0 to 100 and mapped to the right grade band before the grade point is used."
+      ],
+      [
+        "Making the planner explain itself",
+        "Instead of showing a single number, the planner prints each step of the calculation, so a student can check the logic and trust the result."
+      ],
+      [
+        "Keeping it fast and dependency-free",
+        "Everything renders from one state object with small render functions, so the tracker loads instantly and works without any library or server."
+      ]
+    ],
+    "learned": "Designing a small tool around one clear question, and showing the working behind a calculation so people can trust it.",
+    "gallery": [
+      [
+        "cgpa-tracker-2",
+        "Target Planner: the GPA needed from here, shown step by step (sample entries)"
+      ],
+      [
+        "cgpa-tracker-3",
+        "Report Card: overall CGPA ring and semester comparison (sample entries)"
+      ]
+    ]
+  }
+]
